@@ -1,6 +1,34 @@
-# 🍜 Zest & Savory — Food Delivery App
+<div align="center">
 
-ระบบสั่งอาหารออนไลน์สำหรับร้านอาหาร พัฒนาด้วย **Flutter** (Frontend) + **Node.js/Express** (Backend) + **MySQL** (Database)
+# 🍜 Zest & Savory — Food Delivery Platform
+
+**A full-stack food delivery platform with customer, merchant, and rider apps plus a web admin dashboard.**
+
+ระบบสั่งอาหารออนไลน์ครบวงจร: แอปลูกค้า แอปร้านค้า แอปไรเดอร์ และเว็บแอดมิน
+
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white)
+
+</div>
+
+---
+
+## 📁 Project Structure
+
+```
+my-app/
+├── backend/        # Node.js + Express REST API, Socket.IO, AI gateway (/api/ai/*)
+├── customerapp/    # Flutter — customer ordering app
+├── merchantapp/    # Flutter — restaurant / merchant management app
+├── riderapp/       # Flutter — delivery rider app
+└── myweb/          # Next.js — web admin dashboard
+```
 
 ---
 
@@ -733,47 +761,46 @@ reviews.store_id         → stores.id
 
 | Layer | Technology |
 |-------|-----------|
-| **Frontend** | Flutter (Dart) |
-| **Backend** | Node.js + Express.js |
+| **Mobile Apps** | Flutter (Dart) — Customer, Merchant, Rider |
+| **Web Admin** | Next.js, React, Tailwind CSS |
+| **Backend** | Node.js + Express.js, Socket.IO (real-time orders) |
 | **Database** | MySQL 8+ |
-| **Auth** | Firebase Phone Authentication |
-| **Image Storage** | Local Server (`/public/uploads`) |
-| **HTTP Client** | `package:http` |
+| **Auth** | Firebase Phone Authentication, Google Sign-In |
+| **AI** | Multi-model AI gateway (Gemini, Claude, Grok, o4-mini) |
+| **Monorepo** | Turborepo |
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Start Database
+### 1. Set up the database
 ```bash
-mysql -u root -p < backend/schema.sql
+mysql -u root -p < backend/sql/schema.sql
 ```
 
-### 2. Start Backend
+### 2. Start the backend
 ```bash
 cd backend
-node server.js
+npm install
+npm start          # or: npm run dev (auto-reload)
 # Server runs on http://localhost:3000
 ```
 
-### 3. Start Flutter App
+### 3. Run the Flutter apps
 ```bash
-cd merchantapp
-flutter run -d chrome
-```
 # Merchant App
-cd merchantapp
-flutter run -d chrome --web-port 8080
+cd merchantapp && flutter run -d chrome --web-port 8080
 
 # Customer App
-cd customerapp
-flutter run -d chrome --web-port 8081
+cd customerapp && flutter run -d chrome --web-port 8081
 
 # Rider App
-cd riderapp
-flutter run -d chrome --web-port 8082
+cd riderapp && flutter run -d chrome --web-port 8082
+```
 
-cd backend
-npm start
-# หรือ dev mode (auto-reload)
+### 4. Run the web admin
+```bash
+cd myweb/my-project
+npm install
 npm run dev
+```
